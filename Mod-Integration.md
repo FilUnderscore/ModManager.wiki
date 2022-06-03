@@ -20,6 +20,23 @@ This is also fetched from both the local and remote Manifests and compared durin
 ## GameVersion
 The `GameVersion` tag allows the user to infer about compatibility of the mod with the current game version they are running. If the current GameVersion is Alpha 20.5 (b2) but the user is still running a mod supporting the GameVersion Alpha 20.3 (b3), then they are notified that the mod may not be compatible with the current GameVersion. Whereas if they are running a mod with a supported GameVersion of Alpha 19.6 (b8), then they are notified that the mod will in most cases not be compatible with the current GameVersion. This setting does not depend on the `ManifestUrl` setting, however notifies the user of a new mod updates GameVersion if a Remote Manifest is present and the `GameVersion` tag is specified in the Remote Manifest.
 
+## Dependency Management
+To enable dependency management for your mods, add a `Dependencies` child in the `ModManifest` node, then list all your dependencies inside as such:
+```xml
+<ModManifest>
+  ...
+  <Dependencies>
+    <Dependency Name="Mod1" />
+    <Dependency Name="Mod2" />
+    <Dependency Name="Mod3" />
+  </Dependencies>
+</ModManifest>
+```
+
+The `Name` attribute references the `Name` value set in the ModInfo.xml files of those mods.
+
+Using the example above, this mod will now load after Mod1, Mod2 & Mod3. If any of the mods are not present, the mod will fail to load and the user will be notified if any dependencies are missing. Additionally, if users disable a dependency, the mod will not load and will notify the user that the dependent mod must be enabled for this mod to run.
+
 # Mod Manager API
 Create a new class in your mod's C# project called `ModManagerAPI.cs` and paste the code from the original [Mod Manager API class definition](https://github.com/FilUnderscore/ModManager/blob/dev/API/ModManagerAPI.cs). This class may periodically update over time so keep your eyes out for patch notes which will mention if your API class needs to be updated.
 
