@@ -1,7 +1,7 @@
 To integrate optional Mod Manager support with your mod.
 
 # Mod Manager API
-Create a new class in your mod's C# project called `ModManagerAPI.cs` and paste the code from the original [Mod Manager API class definition](https://github.com/FilUnderscore/ModManager/blob/dev/Source/API/ModManagerAPI.cs). This class may periodically update over time so keep your eyes out for patch notes which will mention if your API class needs to be updated.
+Create a new class in your mod's C# project called `ModManagerAPI.cs` and paste the code from the original [Mod Manager API class definition](https://github.com/FilUnderscore/ModManager/blob/dev/API/ModManagerAPI.cs). This class may periodically update over time so keep your eyes out for patch notes which will mention if your API class needs to be updated.
 
 The Mod Manager API has been built so that it can be seamlessly integrated into your projects without causing any errors during development for both you and your end-users (the players running your mod can still use it without the Mod Manager installed without any errors).
 
