@@ -105,6 +105,21 @@ You will notice that the label shows the localization key. This will automatical
 ### Mod Setting
 Once you've hooked a variable to a mod setting, you can then access the wrapper methods returned from the `Hook` method.
 
+```cs
+ModManagerAPI.ModSettings.ModSetting<T> modSetting = settings.Hook(...);
+```
+
+#### SetAllowedValues
+`SetAllowedValues` turns the text input into a combo selector input with predefined values. Using our previous example, we can limit the inputs to the following numbers `1, 2, 5, 10, 100` like so:
+
+```cs
+modSetting.SetAllowedValues(new int[] { 1, 2, 5, 10, 100 });
+```
+
+After compiling your project and opening the game, the setting will now look like this:
+
+![](https://i.imgur.com/gjiSSgC.gif)
+
 # Design Choices
 The API was designed as a wrapper instead of a DLL because one of the features of the API is that the Mod Manager mod should be optional for the end-user, hence it provides an optional way to interface with the Mod Manager mod should the user choose to use it.
 
