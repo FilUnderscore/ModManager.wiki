@@ -129,7 +129,7 @@ modSetting.SetWrap(true);
 
 After compiling your project and opening the game, the setting will now work like this:
 
-![](https://i.imgur.com/P29WrUl.gif)
+![](https://i.imgur.com/nY3G1ho.gif)
 
 # Design Choices
 The API was designed as a wrapper instead of a DLL because one of the features of the API is that the Mod Manager mod should be optional for the end-user, hence it provides an optional way to interface with the Mod Manager mod should the user choose to use it.
