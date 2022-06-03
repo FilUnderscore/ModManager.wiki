@@ -11,6 +11,15 @@ To integrate version checking with the Mod Manager mod, create a new `Manifest.x
 </ModManifest>
 ```
 
+## ManifestUrl
+When the game is loaded with Mod Manager, all Remote Manifests will be fetched at startup and saved in memory from the specified `ManifestUrl` from all local Manifest files.
+
+## Version
+This is also fetched from both the local and remote Manifests and compared during runtime to notify the user if there are any updates for the mod. The versioning system that Mod Manager supports is [Semantic Versioning](https://semver.org/), meaning any changes to the version will notify the user of an update (provided the new number is higher than the previous one).
+
+## GameVersion
+The `GameVersion` tag allows the user to infer about compatibility of the mod with the current game version they are running. If the current GameVersion is Alpha 20.5 (b2) but the user is still running a mod supporting the GameVersion Alpha 20.3 (b3), then they are notified that the mod may not be compatible with the current GameVersion. Whereas if they are running a mod with a supported GameVersion of Alpha 19.6 (b8), then they are notified that the mod will in most cases not be compatible with the current GameVersion. This setting does not depend on the `ManifestUrl` setting, however notifies the user of a new mod updates GameVersion if a Remote Manifest is present and the `GameVersion` tag is specified in the Remote Manifest.
+
 # Mod Manager API
 Create a new class in your mod's C# project called `ModManagerAPI.cs` and paste the code from the original [Mod Manager API class definition](https://github.com/FilUnderscore/ModManager/blob/dev/API/ModManagerAPI.cs). This class may periodically update over time so keep your eyes out for patch notes which will mention if your API class needs to be updated.
 
