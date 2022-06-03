@@ -73,6 +73,12 @@ modSettings.Hook(
     return (val, success);
 });
 ```
+
+### Mod Setting
+Once you've hooked a variable to a mod setting, you can then access the wrapper methods returned from the `Hook` method.
+
+
+
 # Design Choices
 The API was designed as a wrapper instead of a DLL because one of the features of the API is that the Mod Manager mod should be optional for the end-user, hence it provides an optional way to interface with the Mod Manager mod should the user choose to use it.
 
