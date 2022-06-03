@@ -1,5 +1,16 @@
 To integrate optional Mod Manager support with your mod.
 
+# Mod Manifest API
+To integrate version checking with the Mod Manager mod, create a new `Manifest.xml` file in the same directory as your mod's `ModInfo.xml`. The basic template for a `Manifest.xml` file looks as so. You can also see the [Mod Manager Manifest](https://github.com/FilUnderscore/ModManager/000-ModManager/Manifest.xml) as another example of how to implement the Mod Manifest file.
+
+```xml
+<ModManifest>
+  <ManifestUrl>https://link-to-remote-mod-folder/Manifest.xml</ManifestUrl> <!-- This is the link to the remote Manifest.xml hosted on another website, for example GitHub.com -->
+  <Version>1.0.0</Version> <!-- This is the current mod version to compare the remote mod version against. -->
+  <GameVersion ReleaseType="Alpha" Major="20" Minor="5" Build="2" /> <!-- This represents the following: Alpha 20.5 (b2) -->
+</ModManifest>
+```
+
 # Mod Manager API
 Create a new class in your mod's C# project called `ModManagerAPI.cs` and paste the code from the original [Mod Manager API class definition](https://github.com/FilUnderscore/ModManager/blob/dev/API/ModManagerAPI.cs). This class may periodically update over time so keep your eyes out for patch notes which will mention if your API class needs to be updated.
 
