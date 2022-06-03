@@ -1,7 +1,7 @@
 To integrate optional Mod Manager support with your mod.
 
 # Mod Manifest API
-To integrate version checking with the Mod Manager mod, create a new `Manifest.xml` file in the same directory as your mod's `ModInfo.xml`. The basic template for a `Manifest.xml` file looks as so. You can also see the [Mod Manager Manifest](https://github.com/FilUnderscore/ModManager/000-ModManager/Manifest.xml) as another example of how to implement the Mod Manifest file.
+To integrate version checking with the Mod Manager mod, create a new `Manifest.xml` file in the same directory as your mod's `ModInfo.xml`. The basic template for a `Manifest.xml` file looks as so. You can also see the [Mod Manager Manifest](https://github.com/FilUnderscore/ModManager/blob/dev/000-ModManager/Manifest.xml) as another example of how to implement the Mod Manifest file.
 
 ```xml
 <ModManifest>
