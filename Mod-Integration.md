@@ -79,10 +79,14 @@ modSettings.Hook(
 });
 ```
 
+After compiling your project and opening the game, your setting will appear in the mod's Settings Tab like so:
+
+![](https://i.imgur.com/k1599i4.png)
+
+You will notice that the label shows the localization key. This will automatically get translated when specified in your mod's Localization.txt file.
+
 ### Mod Setting
 Once you've hooked a variable to a mod setting, you can then access the wrapper methods returned from the `Hook` method.
-
-
 
 # Design Choices
 The API was designed as a wrapper instead of a DLL because one of the features of the API is that the Mod Manager mod should be optional for the end-user, hence it provides an optional way to interface with the Mod Manager mod should the user choose to use it.
