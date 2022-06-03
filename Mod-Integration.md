@@ -38,7 +38,13 @@ To create a mod setting with your new `ModManagerAPI.ModSettings` instance, ensu
 // Define your variable at the beginning of the class.
 private int test123 = 0; // Note: This value will be the default setting when reset.
 
-modSettings.Hook("test123", "xuiModSettingTest123", value => this.test123 = value, () => this.test123, toStr => (toStr.ToString(), toStr.ToString()), str =>
+modSettings.Hook(
+    "test123", // This is the Mod Setting key. This must always be unique for all settings for the mod.
+    "xuiModSettingTest123", // This is the localization key for the setting's label. The value is fetched from the Localization.txt file in your mod's Config folder.
+    value => this.test123 = value, // This is the value setter, it updates the value of the variable we have hooked onto.
+    () => this.test123, // This is the value getter, it gets the value of the variable we have hooked onto.
+    toStr => (toStr.ToString(), toStr.ToString()), // This is the string representation of the currently applied setting.
+    str =>
 {
     bool success = int.TryParse(str, out int val); // Attempt to convert the input to an integer. 
                                                    // If success is true, the input will be accepted.
@@ -47,3 +53,7 @@ modSettings.Hook("test123", "xuiModSettingTest123", value => this.test123 = valu
     return (val, success);
 });
 ```
+# Design Choices
+The API was designed as a wrapper instead of a DLL because one of the features of the API is that the Mod Manager mod should be optional for the end-user, hence it provides an optional way to interface with the Mod Manager mod should the user choose to use it.
+
+The downside to this approach however, is that each implementation of the API will therefore need to be updated every time the main API is updated, hence the Mod Manager runs on [Semantic Versioning](https://semver.org/) to try ensure minimal breakage and clear communication between users and Mod Developers. Hence, the API of `1.0.0` may not be compatible with `2.0.0` in some cases, and so on. However the API of `1.0.0` should be compatible with `1.1.0`, `1.1.1`, etc.
