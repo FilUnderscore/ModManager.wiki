@@ -31,3 +31,19 @@ public void InitMod(Mod _modInstance)
     }
 }
 ```
+### Creating a Mod Setting
+To create a mod setting with your new `ModManagerAPI.ModSettings` instance, ensure you have a variable you want to store/load your setting from, then call `ModSettings.Hook<T>(string key, string nameUnlocalized, Action<T> setCallback, Func<T> getCallback, Func<T, (string unformatted, string formatted)> toString, Func<string, (T result, bool success)> fromString);` with your new `ModSettings` instance.
+
+```cs
+// Define your variable at the beginning of the class.
+private int test123 = 0; // Note: This value will be the default setting when reset.
+
+modSettings.Hook("test123", "xuiModSettingTest123", value => this.test123 = value, () => this.test123, toStr => (toStr.ToString(), toStr.ToString()), str =>
+{
+    bool success = int.TryParse(str, out int val); // Attempt to convert the input to an integer. 
+                                                   // If success is true, the input will be accepted.
+                                                   // If success is false, the input will be rejected, and the text will change to red to indicate
+                                                   // to the user that an invalid input has been entered and will not be saved.
+    return (val, success);
+});
+```
