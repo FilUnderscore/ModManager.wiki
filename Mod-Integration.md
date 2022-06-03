@@ -51,6 +51,11 @@ public void InitMod(Mod _modInstance)
     }
 }
 ```
+
+After compiling your project and opening the game, your Mod Settings Tab will look as such:
+
+![](https://i.imgur.com/0v3IbwV.png)
+
 ### Creating a Mod Setting
 To create a mod setting with your new `ModManagerAPI.ModSettings` instance, ensure you have a variable you want to store/load your setting from, then call `ModSettings.Hook<T>(string key, string nameUnlocalized, Action<T> setCallback, Func<T> getCallback, Func<T, (string unformatted, string formatted)> toString, Func<string, (T result, bool success)> fromString);` with your new `ModSettings` instance.
 
