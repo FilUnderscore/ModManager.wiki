@@ -120,7 +120,24 @@ After compiling your project and opening the game, the setting will now look lik
 
 ![](https://i.imgur.com/gjiSSgC.gif)
 
-### SetWrap
+#### SetMinimumMaximumAndIncrementValues
+`SetMinimumMaximumAndIncrementValues` calls `SetAllowedValues` and automatically populates the array with a range of values specified in this method's parameters. For example, consider an array containing a minimum value of 0 and a maximum value of 30, where each element is incremented by 5 from the minimum to the maximum. We can specify this for the setting like so:
+
+```cs
+modSetting.SetMinimumMaximumAndIncrementValues(0, 30, 5);
+```
+
+This will call the following behind the scenes:
+
+```cs
+modSetting.SetAllowedValues(new int[] { 0, 5, 10, 15, 20, 25, 30 });
+```
+
+After compiling your project and opening the game, the setting will look like this:
+
+
+
+#### SetWrap
 `SetWrap` allows the combo selector input to wrap around to the initial allowed values.
 
 ```cs
