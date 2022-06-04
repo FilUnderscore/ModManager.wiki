@@ -135,7 +135,7 @@ modSetting.SetAllowedValues(new int[] { 0, 5, 10, 15, 20, 25, 30 });
 
 After compiling your project and opening the game, the setting will look like this:
 
-
+![](https://i.imgur.com/3CE0bUu.gif)
 
 #### SetWrap
 `SetWrap` allows the combo selector input to wrap around to the initial allowed values.
