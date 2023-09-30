@@ -1,7 +1,9 @@
 To integrate optional Mod Manager support with your mod.
 
 # Banner & Icon
-To add a banner for your mod, make sure your mod folder contains a file named "banner.png" containing your mod's banner image. Likewise, to add an icon for your mod, make sure your mod folder contains a file named "icon.png" containing your mod's icon.
+To add a banner for your mod, make sure your mod folder contains a file named "banner.png" containing your mod's banner image. 
+
+Likewise, to add an icon for your mod, make sure your mod folder contains a file named "icon.png" containing your mod's icon.
 
 # Mod Manifest API
 To integrate version checking with the Mod Manager mod, create a new `Manifest.xml` file in the same directory as your mod's `ModInfo.xml`. The basic template for a `Manifest.xml` file looks as so. You can also see the [Mod Manager Manifest](https://github.com/FilUnderscore/ModManager/blob/dev/000-ModManager/Manifest.xml) as another example of how to implement the Mod Manifest file.
