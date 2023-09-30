@@ -3,6 +3,7 @@ To integrate optional Mod Manager support with your mod.
 # Banner & Icon
 To add a banner for your mod, make sure your mod folder contains a file named "banner.png" containing your mod's banner image. 
 
+
 Likewise, to add an icon for your mod, make sure your mod folder contains a file named "icon.png" containing your mod's icon.
 
 # Mod Manifest API
